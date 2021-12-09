@@ -1,7 +1,5 @@
-# Preconditions
-install nuget Pipaslot.Mediator on projects where actions, handlers, and DI configuration are placed.
+Install nuget Pipaslot.Mediator on projects where actions, handlers, and DI configuration are placed.
 
-# Usage
 
 Define action contract on your shared project between your client and server apps:
 ```
