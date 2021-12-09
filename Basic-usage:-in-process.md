@@ -1,4 +1,7 @@
-## Basic usage
+# Preconditions
+install nuget Pipaslot.Mediator on projects where actions, handlers, and DI configuration are placed.
+
+# Usage
 
 Define action contract on your shared project between your client and server apps:
 ```
@@ -20,7 +23,7 @@ public class WeatherForecastResult
     public string Summary { get; set; }
 }
 ```
-Define action handler:
+# Define action handler
 ```
 public class WheatherForecastRequestHandler : IRequestHandler<WeatherForecastRequest, WeatherForecastResult[]>
 {
@@ -44,7 +47,7 @@ public class WheatherForecastRequestHandler : IRequestHandler<WeatherForecastReq
     }
 }
 ```
-register mediator, all handlers, and actions from seeds via Dependency Injection (service collection). Mediator will load all the actions and handlers placed in the same assembly as the seed class is from:
+Register mediator, all handlers, and actions from seeds via Dependency Injection (service collection). Mediator will load all the actions and handlers placed in the same assembly as the seed class is from:
 ```
 services.AddMediator()
     .AddActionsFromAssemblyOf<WeatherForecastRequest>()
