@@ -1,7 +1,7 @@
 Install nuget Pipaslot.Mediator on projects where actions, handlers, and DI configuration are placed.
 
 
-Define action contract on your shared project between your client and server apps:
+Define action contract:
 ```
 public record WeatherForecastRequest : IRequest<WeatherForecastResult[]>
 {
