@@ -17,7 +17,6 @@
  - Mediator provides events ActionStarted and ActionCompleted notifying subscribers when a new action is started and completed. These events provide also a collection of all running actions.
  - New method Mediator.ExecuteOrDefault returning data or default object depending on success status
  - Added configurable middleware UseReduceDuplicateProcessing for reducing concurrent action calls to minimize server load 
- - Secure type deserialized on client site to reduce exploit
 
 ## Breaking changes:
  - Obsolete code from the previous version was removed
