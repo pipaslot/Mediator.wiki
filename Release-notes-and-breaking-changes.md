@@ -1,10 +1,11 @@
 # Version 3
 ## Breaking changes:
 - Pipaslot.Mediator.Client 2.0.0 is not fully compatible with Pipaslot.Mediator.Server 3.0.0
-- Interface IMessage was replaced by IMediatorAction
-- Interface IRequest<T> was replaced by IMediatorAction<T>
-- Interface IMessageHandler was replaced by IMediatornHandler
-- Interface IRequestHandler<T> was replaced by IMediatorHandler<T>
+- The following interfaces were abstracted (You can still use them)
+  - IMessage was replaced by IMediatorAction
+  - IRequest<T> was replaced by IMediatorAction<T>
+  - IMessageHandler was replaced by IMediatorHandler
+  - IRequestHandler<T> was replaced by IMediatorHandler<T>
 
 # Version 4
 ## News:
