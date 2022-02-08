@@ -1,13 +1,10 @@
-# Version 3
-## Breaking changes:
-- Pipaslot.Mediator.Client 2.0.0 is not fully compatible with Pipaslot.Mediator.Server 3.0.0
-- The following interfaces were abstracted (You can still use them)
-  - IMessage was replaced by IMediatorAction
-  - IRequest<T> was replaced by IMediatorAction<T>
-  - IMessageHandler was replaced by IMediatorHandler
-  - IRequestHandler<T> was replaced by IMediatorHandler<T>
+# Version 4.2.0
+ - Added interfaces for sending notifications in action results
 
-# Version 4
+# Version 4.1.0
+ - Custom pipeline condition via `.AddPipeline("Condition specified by class reflection", actionType => { ... })`
+
+# Version 4.0.0
 ## News:
  - Client mediator supports its own pipeline, action, and handler registration, but by default, it sends actions to the server via HTTP protocol
  - Serialization logic from server and client was extracted into service IActionSerializer and IResponseSerializer which can be replaced via DI re-configuration
@@ -31,3 +28,12 @@
  - Class Pipaslot.Mediator.Server.MediatorExceptionLoggingMiddleware was replaced by Pipaslot.Mediator.Http.Middlewares.ExceptionLoggingMiddleware
  - Class Pipaslot.Mediator.Server.MediatorServerException was replaced by Pipaslot.Mediator.Http.MediatorHttpException
  - Pipeline configuration classes were moved into Pipaslot.Mediator.Configuration
+
+# Version 3.0.0
+## Breaking changes:
+- Pipaslot.Mediator.Client 2.0.0 is not fully compatible with Pipaslot.Mediator.Server 3.0.0
+- The following interfaces were abstracted (You can still use them)
+  - IMessage was replaced by IMediatorAction
+  - IRequest<T> was replaced by IMediatorAction<T>
+  - IMessageHandler was replaced by IMediatorHandler
+  - IRequestHandler<T> was replaced by IMediatorHandler<T>
