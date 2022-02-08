@@ -5,7 +5,6 @@
  - Custom pipeline condition via `.AddPipeline("Condition specified by class reflection", actionType => { ... })`
 
 # Version 4.0.0
-## News:
  - Client mediator supports its own pipeline, action, and handler registration, but by default, it sends actions to the server via HTTP protocol
  - Serialization logic from server and client was extracted into service IActionSerializer and IResponseSerializer which can be replaced via DI re-configuration
  - New data serializer was implemented supporting full JSON support
