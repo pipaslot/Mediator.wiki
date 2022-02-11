@@ -1,10 +1,13 @@
 # Version 4.2.0
+Nuget: **Pipaslot.Mediator**
  - Added interfaces for sending notifications in action results
 
 # Version 4.1.0
+Nuget: **Pipaslot.Mediator**
  - Custom pipeline condition via `.AddPipeline("Condition specified by class reflection", actionType => { ... })`
 
 # Version 4.0.0
+Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
  - Client mediator supports its own pipeline, action, and handler registration, but by default, it sends actions to the server via HTTP protocol
  - Serialization logic from server and client was extracted into service IActionSerializer and IResponseSerializer which can be replaced via DI re-configuration
  - New data serializer was implemented supporting full JSON support
