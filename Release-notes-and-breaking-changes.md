@@ -7,7 +7,8 @@ Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
 - NotificationProviderMiddlewar: Serving exception even if an exception was thrown during handler processing
 
 ### Breaking Changes
-- Api changed for HttpClientExecutionMiddleware
+- API changed for HttpClientExecutionMiddleware
+- API changed for IMediatorMiddleware
 - Interface IPipelineConfigurator was renamed to IMediatorConfigurator
 
 ## Version 4.2.0
