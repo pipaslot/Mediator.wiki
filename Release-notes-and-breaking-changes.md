@@ -2,6 +2,7 @@
 Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
 
 - Mediator server can be configured to provide different status codes (409, 500...) in case of error during processing
+- Mediator server accepts HTTP GET requests. See `Pipaslot.Mediator.Http.IMediatorUrlFormatter`. Provides support for file download.
 
 ### Fixed:
 - NotificationProviderMiddlewar: Serving exception even if an exception was thrown during handler processing
