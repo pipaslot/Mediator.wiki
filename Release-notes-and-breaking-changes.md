@@ -4,10 +4,11 @@ Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
 - Mediator server can be configured to provide different status codes (409, 500...) in case of error during processing
 
 ### Fixed:
- - NotificationProviderMiddlewar: Serving exception even if an exception was thrown during handler processing
+- NotificationProviderMiddlewar: Serving exception even if an exception was thrown during handler processing
 
 ### Breaking Changes
- - Api changed for HttpClientExecutionMiddleware
+- Api changed for HttpClientExecutionMiddleware
+- Interface IPipelineConfigurator was renamed to IMediatorConfigurator
 
 ## Version 4.2.0
 Nuget: **Pipaslot.Mediator**
