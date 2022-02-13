@@ -4,7 +4,7 @@ Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
 - Mediator server can be configured to provide different status codes (409, 500...) in case of error during processing
 - Mediator server accepts HTTP GET requests. See `Pipaslot.Mediator.Http.IMediatorUrlFormatter`. Provides support for file download.
 
-### Fixed:
+### Fixed
 - NotificationProviderMiddlewar: Serving exception even if an exception was thrown during handler processing
 
 ### Breaking Changes
@@ -32,7 +32,7 @@ Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
  - New method Mediator.ExecuteOrDefault returning data or default object depending on success status
  - Added configurable middleware UseReduceDuplicateProcessing for reducing concurrent action calls to minimize server load 
 
-### Breaking changes:
+### Breaking changes
  - Obsolete code from the previous version was removed
  - NuGet packages Pipaslot.Mediator.Client and Pipaslot.Mediator.Server were repalced by Pipaslot.Mediator.Http
  - Service collection method AddMediatorClient returns IPipelineConfigurator instead of IServiceColelction
@@ -46,7 +46,7 @@ Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
  - Pipeline configuration classes were moved into Pipaslot.Mediator.Configuration
 
 ## Version 3.0.0
-### Breaking changes:
+### Breaking changes
 - Pipaslot.Mediator.Client 2.0.0 is not fully compatible with Pipaslot.Mediator.Server 3.0.0
 - The following interfaces were abstracted (You can still use them)
   - IMessage was replaced by IMediatorAction
