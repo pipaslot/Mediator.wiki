@@ -11,6 +11,7 @@ Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
 - API changed for HttpClientExecutionMiddleware
 - API changed for IMediatorMiddleware: method `Task Invoke<TAction>(TAction action, MediatorContext context, MiddlewareDelegate next, CancellationToken cancellationToken)` was replaced by `Invoke(MediatorContext context, MiddlewareDelegate next)`
 - Interface `IPipelineConfigurator` was renamed to `IMediatorConfigurator`
+- class `MediatorContext` has private constructor. If you need to create a new instance, you can clone the original context by method `context.CopyEmpty()`
 
 ## Version 4.2.0
 Nuget: **Pipaslot.Mediator**
