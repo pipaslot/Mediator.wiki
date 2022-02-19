@@ -1,5 +1,7 @@
 ## Version 6.0.0
-- Configuration for multi-handler execution in the pipeline was replaced by implementing of `IConcurrentHandler` or `ISequenceHandler` interfaces on all handlers for the same action.
+Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
+
+- Configuration for multi-handler execution in the pipeline was replaced by implementing `IConcurrentHandler` or `ISequenceHandler` interfaces on all handlers for the same action.
 
 ### Breaking Changes
 - Renamed `MediatorExceptionLoggingMiddleware` to `ExceptionLoggingMiddleware`
