@@ -7,6 +7,7 @@ Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
 - Renamed `MediatorExceptionLoggingMiddleware` to `ExceptionLoggingMiddleware`
 - Removed abstract class `ExecutionMiddleware`
 - Middlewares `.UseSequenceMultiHandler()` (`MultiHandlerSequenceExecutionMiddleware`), `.UseConcurrentMultiHandler()`(`MultiHandlerConcurrentExecutionMiddleware`), `.UseSingleHandler()` (`SingleHandlerExecutionMiddleware`) were replaced by `HandlerExecutionMiddleware` supporting all handler type executions. Middleware `HandlerExecutionMiddlewar` is added automatically to the end of every pipeline if you configure in-process mediator usage.
+- Renamed `PipelineConfigurator` to `MediatorConfigurator`
 
 
 ## Version 5.0.0
