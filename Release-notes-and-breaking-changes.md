@@ -9,6 +9,7 @@ Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
 - Middlewares `.UseSequenceMultiHandler()` (`MultiHandlerSequenceExecutionMiddleware`), `.UseConcurrentMultiHandler()`(`MultiHandlerConcurrentExecutionMiddleware`), `.UseSingleHandler()` (`SingleHandlerExecutionMiddleware`) were replaced by `HandlerExecutionMiddleware` supporting all handler type executions. Middleware `HandlerExecutionMiddlewar` is added automatically to the end of every pipeline if you configure in-process mediator usage.
 - Renamed `PipelineConfigurator` to `MediatorConfigurator`
 - Properties: `MediatorContext.ErrorMessages` and `MediatorContext.Results` were changed to readonly collections. Use methods `AddError()` or `AddResult()` for attaching own data
+- Events `IMediator.ActionStarted` and `IMediator.ActionCompleted` were moved to `ActionEventsMiddleware`
 
 
 ## Version 5.0.0
