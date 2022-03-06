@@ -12,6 +12,7 @@ Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
 - Events `IMediator.ActionStarted` and `IMediator.ActionCompleted` were moved to `ActionEventsMiddleware`
 - Removed `NotificationProviderMiddleware`. The functionality was integrated in mediator.
 - Pipeline registration via `.AddPipeline<>()` and `.AddDefaultPipeline()` was replaced by `.MapWhen(...)`
+- Interface `ICOnditionalPipelineConfigurator` was replaced by `IMiddlewareRegistrator`
 
 
 ## Version 5.0.0
