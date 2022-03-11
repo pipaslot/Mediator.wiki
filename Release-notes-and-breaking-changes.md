@@ -10,8 +10,8 @@ Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
 - Renamed `PipelineConfigurator` to `MediatorConfigurator`
 - Properties: `MediatorContext.ErrorMessages` and `MediatorContext.Results` were changed to readonly collections. Use methods `AddError()` or `AddResult()` for attaching own data
 - Events `IMediator.ActionStarted` and `IMediator.ActionCompleted` were moved to `ActionEventsMiddleware`
-- Removed `NotificationProviderMiddleware`. The functionality was integrated in mediator.
-- Pipeline registration via `.AddPipeline<>()` and `.AddDefaultPipeline()` was replaced by `.MapWhen(...)`
+- Removed `NotificationProviderMiddleware`. The functionality was integrated into mediator.
+- Pipeline registration via `.AddPipeline<>()` and `.AddDefaultPipeline()` was replaced by `.UseWhen(...)`
 - Interface `ICOnditionalPipelineConfigurator` was replaced by `IMiddlewareRegistrator`
 
 
