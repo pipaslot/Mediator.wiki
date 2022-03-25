@@ -2,6 +2,8 @@
 Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
 
 - Configuration for multi-handler execution in the pipeline was replaced by implementing `IConcurrentHandler` or `ISequenceHandler` interfaces on all handlers for the same action.
+- Possibility to write custom HTTP response for case of file download from middlewares and handlers.
+- Added `IMediatorContextAccessor` for accessing HTTP context from services out of middlewares and handlers.
 
 ### Breaking Changes
 - Renamed `MediatorExceptionLoggingMiddleware` to `ExceptionLoggingMiddleware`
