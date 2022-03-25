@@ -15,6 +15,7 @@ Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
 - Removed `NotificationProviderMiddleware`. The functionality was integrated into mediator.
 - Pipeline registration via `.AddPipeline<>()` and `.AddDefaultPipeline()` was replaced by `.UseWhen(...)`
 - Interface `ICOnditionalPipelineConfigurator` was replaced by `IMiddlewareRegistrator`
+- Removed Serializer from version 2
 
 
 ## Version 5.0.0
