@@ -1,3 +1,8 @@
+## Version 6.1.0
+Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
+
+- Handlers to be executed are available on MediatorContext 
+
 ## Version 6.0.0
 Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
 
