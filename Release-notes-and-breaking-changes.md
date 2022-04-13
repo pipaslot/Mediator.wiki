@@ -2,6 +2,7 @@
 Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
 
 - Handlers to be executed are available on MediatorContext 
+- Returned back pipeline definition via `.AddPipeline(condition, p => { p.Use<...>().Use<...>(); })`. Pipelines replaces default middleware if pipeline condition is met.
 
 ## Version 6.0.0
 Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
@@ -17,9 +18,9 @@ Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
 - Renamed `PipelineConfigurator` to `MediatorConfigurator`
 - Properties: `MediatorContext.ErrorMessages` and `MediatorContext.Results` were changed to readonly collections. Use methods `AddError()` or `AddResult()` for attaching own data
 - Events `IMediator.ActionStarted` and `IMediator.ActionCompleted` were moved to `ActionEventsMiddleware`
-- Removed `NotificationProviderMiddleware`. The functionality was integrated into mediator.
-- Pipeline registration via `.AddPipeline<>()` and `.AddDefaultPipeline()` was replaced by `.UseWhen(...)`
-- Interface `ICOnditionalPipelineConfigurator` was replaced by `IMiddlewareRegistrator`
+- Removed `NotificationProviderMiddleware`. The functionality was integrated into the mediator.
+- Pipeline registration via `.AddPipeline<>()` and `.AddDefaultPipeline()` was replaced by `.UseWhen(...)`. The default pipeline is implicitly involved in mediator configurator.
+- Interface `IConditionalPipelineConfigurator` was replaced by `IMiddlewareRegistrator`
 - Removed Serializer from version 2
 
 
