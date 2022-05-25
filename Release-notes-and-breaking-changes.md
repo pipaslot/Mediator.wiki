@@ -5,6 +5,7 @@ Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
 - Returned back pipeline definition via `.AddPipeline(condition, p => { p.Use<...>().Use<...>(); })`. Pipelines replaces default middleware if pipeline condition is met.
 - New V3 Serializer supporting interface serialization
 - new methods `AddCredibleResultAssemblyOf<T>()` and `AddCredibleResultAssembly()` for registering types from assembly as credible: `services.AddMediatorClient(o => o.AddCredibleResultAssemblyOf<MyCustomDTO>())`
+- Added `IMediatorConfiguration.AddHandlers` `IMediatorConfiguration.AddActions` for direct action and handler registration by specifying exact types instead of scanning the whole assembly
 
 
 ## Version 6.0.0
@@ -32,7 +33,8 @@ Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
 
 - Mediator server can be configured to provide different status codes (409, 500...) in case of error during processing
 - Mediator server accepts HTTP GET requests. See `Pipaslot.Mediator.Http.IMediatorUrlFormatter`. Provides support for file download.
-- New method `Mediator.ExecuteOrNew` returning data or new instance depending on success status. It is alternative for method `Mediator.ExecuteOrDefault` returning null in case of failure.
+- New method `Mediator.ExecuteOrNew` returning data or new instance depending on success status. It is an alternative to the method `Mediator.ExecuteOrDefault` returning null in case of failure.
+- Added `IMediatorConfiguration.AddHandlers` `IMediatorConfiguration.AddActions` for direct action and handler registration by specifying exact types instead of scanning the whole assembly
 
 ### Fixed
 - NotificationProviderMiddlewar: Serving exception even if an exception was thrown during handler processing
