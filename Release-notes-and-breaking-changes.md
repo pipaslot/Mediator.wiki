@@ -6,6 +6,7 @@ Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
 - New V3 Serializer supporting interface serialization
 - new methods `AddCredibleResultAssemblyOf<T>()` and `AddCredibleResultAssembly()` for registering types from assembly as credible: `services.AddMediatorClient(o => o.AddCredibleResultAssemblyOf<MyCustomDTO>())`
 - Added `IMediatorConfiguration.AddHandlers` `IMediatorConfiguration.AddActions` for direct action and handler registration by specifying exact types instead of scanning the whole assembly
+- object `MediatorContext` has new `Status` property used for error detection during pipeline processing. Error messages are marked as obsolete and will be replaced by Notifications in the next major release.
 
 
 ## Version 6.0.0
