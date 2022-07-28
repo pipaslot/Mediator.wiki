@@ -2,11 +2,12 @@
 Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
 
 - Handlers to be executed are available on MediatorContext 
-- Returned back pipeline definition via `.AddPipeline(condition, p => { p.Use<...>().Use<...>(); })`. Pipelines replaces default middleware if pipeline condition is met.
+- Returned back pipeline definition via `.AddPipeline(condition, p => { p.Use<...>().Use<...>(); })`. Pipelines replace default middleware if pipeline condition is met.
 - New V3 Serializer supporting interface serialization
 - new methods `AddCredibleResultAssemblyOf<T>()` and `AddCredibleResultAssembly()` for registering types from assembly as credible: `services.AddMediatorClient(o => o.AddCredibleResultAssemblyOf<MyCustomDTO>())`
 - Added `IMediatorConfiguration.AddHandlers` `IMediatorConfiguration.AddActions` for direct action and handler registration by specifying exact types instead of scanning the whole assembly
 - object `MediatorContext` has new `Status` property used for error detection during pipeline processing. Error messages are marked as obsolete and will be replaced by Notifications in the next major release.
+- Error messages are not sent directly, but they are wrapped as Notification objects in results colelction with specified Type (severity)
 
 
 ## Version 6.0.0
