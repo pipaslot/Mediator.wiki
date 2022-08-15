@@ -1,3 +1,7 @@
+## Version 6.2.0
+Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
+- Added support for defining actions without handlers (to suppress exceptions from HandlerExistenceChecker add `NoHandlerAttribute` to the action class.
+
 ## Version 6.1.0
 Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
 
@@ -7,7 +11,7 @@ Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
 - new methods `AddCredibleResultAssemblyOf<T>()` and `AddCredibleResultAssembly()` for registering types from assembly as credible: `services.AddMediatorClient(o => o.AddCredibleResultAssemblyOf<MyCustomDTO>())`
 - Added `IMediatorConfiguration.AddHandlers` `IMediatorConfiguration.AddActions` for direct action and handler registration by specifying exact types instead of scanning the whole assembly
 - object `MediatorContext` has new `Status` property used for error detection during pipeline processing. Error messages are marked as obsolete and will be replaced by Notifications in the next major release.
-- Error messages are not sent directly, but they are wrapped as Notification objects in results colelction with specified Type (severity)
+- Error messages are not sent directly, but they are wrapped as Notification objects in results collection with specified Type (severity)
 
 
 ## Version 6.0.0
