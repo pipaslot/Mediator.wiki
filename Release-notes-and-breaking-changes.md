@@ -1,3 +1,8 @@
+## Version 6.3.0
+Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
+- Added .NET 7 target framework
+- Fix: Propagate notifications from nested handler to all parent results
+
 ## Version 6.2.0
 Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
 - Added support for defining actions without handlers (to suppress exceptions from HandlerExistenceChecker add `NoHandlerAttribute` to the action class.
