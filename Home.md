@@ -1,3 +1,5 @@
+See release changes [here](https://github.com/pipaslot/Mediator/wiki/Release-notes-and-breaking-changes).
+
 ## Motivation
 This library was built to achieve the following goals:
 - Decouple service references for data and processing logic (define actions and handlers).
