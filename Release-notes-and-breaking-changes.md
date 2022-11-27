@@ -1,6 +1,7 @@
 ## Version 6.3.0
 Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
 - Added .NET 7 target framework
+- Added `IMediatorFacade` combining services `IMediator`, `IMediatorContextAccessor`, and `INotificationProvider`
 - Fix: Propagate notifications from nested handler to all parent results
 
 ## Version 6.2.0
@@ -12,9 +13,9 @@ Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
 Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
 
 - Handlers to be executed are available on MediatorContext 
-- Returned back pipeline definition via `.AddPipeline(condition, p => { p.Use<...>().Use<...>(); })`. Pipelines replace default middleware if pipeline condition is met.
+- Returned back pipeline definition via `.AddPipeline(condition, p => { p.Use<...>().Use<...>(); })`. Pipelines replace default middleware if the pipeline condition is met.
 - New V3 Serializer supporting interface serialization
-- new methods `AddCredibleResultAssemblyOf<T>()` and `AddCredibleResultAssembly()` for registering types from assembly as credible: `services.AddMediatorClient(o => o.AddCredibleResultAssemblyOf<MyCustomDTO>())`
+- new methods `AddCredibleResultAssemblyOf<T>()` and `AddCredibleResultAssembly()` for registering types from the assembly as credible: `services.AddMediatorClient(o => o.AddCredibleResultAssemblyOf<MyCustomDTO>())`
 - Added `IMediatorConfiguration.AddHandlers` `IMediatorConfiguration.AddActions` for direct action and handler registration by specifying exact types instead of scanning the whole assembly
 - object `MediatorContext` has new `Status` property used for error detection during pipeline processing. Error messages are marked as obsolete and will be replaced by Notifications in the next major release.
 - Error messages are not sent directly, but they are wrapped as Notification objects in results collection with specified Type (severity)
@@ -32,10 +33,10 @@ Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
 - Removed abstract class `ExecutionMiddleware`
 - Middlewares `.UseSequenceMultiHandler()` (`MultiHandlerSequenceExecutionMiddleware`), `.UseConcurrentMultiHandler()`(`MultiHandlerConcurrentExecutionMiddleware`), `.UseSingleHandler()` (`SingleHandlerExecutionMiddleware`) were replaced by `HandlerExecutionMiddleware` supporting all handler type executions. Middleware `HandlerExecutionMiddlewar` is added automatically to the end of every pipeline if you configure in-process mediator usage.
 - Renamed `PipelineConfigurator` to `MediatorConfigurator`
-- Properties: `MediatorContext.ErrorMessages` and `MediatorContext.Results` were changed to readonly collections. Use methods `AddError()` or `AddResult()` for attaching own data
+- Properties: `MediatorContext.ErrorMessages` and `MediatorContext.Results` were changed to read-only collections. Use methods `AddError()` or `AddResult()` for attaching own data
 - Events `IMediator.ActionStarted` and `IMediator.ActionCompleted` were moved to `ActionEventsMiddleware`
 - Removed `NotificationProviderMiddleware`. The functionality was integrated into the mediator.
-- Pipeline registration via `.AddPipeline<>()` and `.AddDefaultPipeline()` was replaced by `.UseWhen(...)`. The default pipeline is implicitly involved in mediator configurator.
+- Pipeline registration via `.AddPipeline<>()` and `.AddDefaultPipeline()` was replaced by `.UseWhen(...)`. The default pipeline is implicitly involved in the mediator configurator.
 - Interface `IConditionalPipelineConfigurator` was replaced by `IMiddlewareRegistrator`
 - Removed Serializer from version 2
 
@@ -45,7 +46,7 @@ Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
 
 - Mediator server can be configured to provide different status codes (409, 500...) in case of error during processing
 - Mediator server accepts HTTP GET requests. See `Pipaslot.Mediator.Http.IMediatorUrlFormatter`. Provides support for file download.
-- New method `Mediator.ExecuteOrNew` returning data or new instance depending on success status. It is an alternative to the method `Mediator.ExecuteOrDefault` returning null in case of failure.
+- New method `Mediator.ExecuteOrNew` returning data or new instance depending on success status. It is an alternative for the method `Mediator.ExecuteOrDefault` returning null in case of failure.
 - Added `IMediatorConfiguration.AddHandlers` `IMediatorConfiguration.AddActions` for direct action and handler registration by specifying exact types instead of scanning the whole assembly
 
 ### Fixed
@@ -53,9 +54,9 @@ Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
 
 ### Breaking Changes
 - API changed for HttpClientExecutionMiddleware
-- API changed for IMediatorMiddleware: method `Task Invoke<TAction>(TAction action, MediatorContext context, MiddlewareDelegate next, CancellationToken cancellationToken)` was replaced by `Invoke(MediatorContext context, MiddlewareDelegate next)`. Action and cancellation token is available as context property.
+- API changed for IMediatorMiddleware: method `Task Invoke<TAction>(TAction action, MediatorContext context, MiddlewareDelegate next, CancellationToken cancellationToken)` was replaced by `Invoke(MediatorContext context, MiddlewareDelegate next)`. Action and cancellation token is available as a context property.
 - Interface `IPipelineConfigurator` was renamed to `IMediatorConfigurator`
-- class `MediatorContext` has private constructor. If you need to create a new instance, you can clone the original context by method `context.CopyEmpty()`
+- class `MediatorContext` has a private constructor. If you need to create a new instance, you can clone the original context by method `context.CopyEmpty()`
 
 ## Version 4.2.0
 Nuget: **Pipaslot.Mediator**
@@ -70,7 +71,7 @@ Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
  - Client mediator supports its own pipeline, action, and handler registration, but by default, it sends actions to the server via HTTP protocol
  - Serialization logic from server and client was extracted into service IActionSerializer and IResponseSerializer which can be replaced via DI re-configuration
  - New data serializer was implemented supporting full JSON support
- - IMediatorResponse has property Results as object array type providing messages from middlewares
+ - IMediatorResponse has a new property `Results` as an object array type providing messages from middlewares
  - All middlewares (except execution middlewares) can have configured ServiceLifetime (default is scoped)
  - ServiceLifetime for handlers can be changed (default is transient)
  - The mediator provides events ActionStarted and ActionCompleted notifying subscribers when a new action is started and completed. These events provide also a collection of all running actions.
@@ -79,13 +80,13 @@ Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
 
 ### Breaking changes
  - Obsolete code from the previous version was removed
- - NuGet packages Pipaslot.Mediator.Client and Pipaslot.Mediator.Server were repalced by Pipaslot.Mediator.Http
+ - NuGet packages `Pipaslot.Mediator.Client` and `Pipaslot.Mediator.Server` were replaced by `Pipaslot.Mediator.Http`
  - Service collection method AddMediatorClient returns IPipelineConfigurator instead of IServiceColelction
  - ClientMediator removed was replaced by HttpClientExecutionMiddleware
- - Contracts MediatorRequestSerializable, MediatorResponseDeserialized, MediatorResponseSerializable were moved from Pipaslot.Mediator.Contracts to Pipaslot.Mediator.Http.Contracts
+ - Contracts `MediatorRequestSerializable`, `MediatorResponseDeserialized`, and `MediatorResponseSerializable` were moved from Pipaslot.Mediator.Contracts to `Pipaslot.Mediator.Http.Contracts`
  - Removed support for contract serialization implemented in Version 1
  - Property ServerMediatorOptions.KeepCompatibilityWithVersion1 was removed
- - Class RequestContractExecutor was removed, the behavior was moved to MediatorMiddleware and IContractSerializer
+ - Class RequestContractExecutor was removed, and the behavior was moved to MediatorMiddleware and IContractSerializer
  - Class Pipaslot.Mediator.Server.MediatorExceptionLoggingMiddleware was replaced by Pipaslot.Mediator.Http.Middlewares.ExceptionLoggingMiddleware
  - Class Pipaslot.Mediator.Server.MediatorServerException was replaced by Pipaslot.Mediator.Http.MediatorHttpException
  - Pipeline configuration classes were moved into Pipaslot.Mediator.Configuration
