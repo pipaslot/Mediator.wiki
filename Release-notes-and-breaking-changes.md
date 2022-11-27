@@ -1,6 +1,7 @@
 ## Version 6.2.0
 Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
 - Added support for defining actions without handlers (to suppress exceptions from HandlerExistenceChecker add `NoHandlerAttribute` to the action class.
+- Added authentication (TODO: provide more details)
 
 ## Version 6.1.0
 Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
