@@ -7,6 +7,7 @@
 ### Breaking changes in Authorization
 - RuleSetReproducibility was replaced by RuleScope
 - Grant calculation was replaced by RuleOutcome and AccessType (RuleSet API was changed)
+- Action and handler `IsAuthorizedRequest` was renamed to `AuthorizeRequest`
 
 ## Version 6.3.0
 Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
