@@ -1,13 +1,13 @@
 ## Version 7.0.0 (in preparations)
 - Added an action extension method for formatting action names to friendly names `Pipaslot.Mediator.Abstractions.MediatorActionExtensions.GetActionFriendlyName`
 - Added temporary workaround on `MediatorContext.IgnoreActionErrors` for ignoring ActionError notification types
-- Allow policy attributes to be defined on interfaces
-- 
+- Allow policy attributes to be defined on interfaces 
 
 ### Breaking changes in Authorization
 - RuleSetReproducibility was replaced by RuleScope
 - Grant calculation was replaced by RuleOutcome and AccessType (RuleSet API was changed)
 - Action and handler `IsAuthorizedRequest` was renamed to `AuthorizeRequest`
+- `IHandlerExistenceChecker.Verify` signature was changed.
 
 ## Version 6.3.0
 Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
