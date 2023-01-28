@@ -8,7 +8,8 @@
 - Authorization: Grant calculation was replaced by RuleOutcome and AccessType (RuleSet API was changed)
 - Action and handler `IsAuthorizedRequest` was renamed to `AuthorizeRequest`
 - `IHandlerExistenceChecker.Verify` signature was changed.
-- NotificationType.ActionError was deleted and the exception caught during handler execution won't be sent as a notification.
+- NotificationType.ActionError was removed and the exception caught during handler execution won't be sent as a notification.
+- Obsolete properties `IMediatorResponse.ErrorMessage` and `IMediatorResponse.ErrorMessages` were removed.
 
 ## Version 6.3.0
 Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
