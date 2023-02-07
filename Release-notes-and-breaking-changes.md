@@ -1,4 +1,4 @@
-## Version 7.0.0 (in preparations)
+## Version 7.0.0
 - Added an action extension method for formatting action names to friendly names `Pipaslot.Mediator.Abstractions.MediatorActionExtensions.GetActionFriendlyName`
 - Added temporary workaround on `MediatorContext.IgnoreActionErrors` for ignoring ActionError notification types
 - Allow policy attributes to be defined on interfaces 
