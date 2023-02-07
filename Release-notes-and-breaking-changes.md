@@ -10,6 +10,7 @@
 - `IHandlerExistenceChecker.Verify` signature was changed.
 - NotificationType.ActionError was removed and the exception caught during handler execution won't be sent as a notification.
 - Obsolete properties `IMediatorResponse.ErrorMessage` and `IMediatorResponse.ErrorMessages` were removed.
+- Serializer V3 is used as the default
 
 ## Version 6.3.0
 Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
