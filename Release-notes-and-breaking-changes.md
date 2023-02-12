@@ -1,3 +1,7 @@
+## Version 7.1.0
+- Added a new overload `Pipaslot.Mediator.Configuration.MediatorConfigurator.UseWhen((IMediatorAction, IServiceProvider) => bool)` supporting application service resolving.
+- Added new overloads for `Pipaslot.Mediator.Configuration.MediatorConfigurator.AddPipelineForActions` specifying multiple action types for what the middlewares will be applied
+
 ## Version 7.0.0
 - Added an action extension method for formatting action names to friendly names `Pipaslot.Mediator.Abstractions.MediatorActionExtensions.GetActionFriendlyName`
 - Added temporary workaround on `MediatorContext.IgnoreActionErrors` for ignoring ActionError notification types
