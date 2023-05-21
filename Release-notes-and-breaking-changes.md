@@ -1,3 +1,6 @@
+## Version 7.2.0
+- Added ISingleton and IScoped handler interface to change the default Transient ServiceLifetime
+
 ## Version 7.1.0
 - Added a new overload `Pipaslot.Mediator.Configuration.MediatorConfigurator.UseWhen((IMediatorAction, IServiceProvider) => bool)` supporting application service resolving.
 - Added new overloads for `Pipaslot.Mediator.Configuration.MediatorConfigurator.AddPipelineForActions` specifying multiple action types for what the middlewares will be applied
