@@ -1,3 +1,6 @@
+## Version 7.3.0
+- Middleware registration was extended with methods `UseWhenNotAction` and `UseWhenNotDirectHttpCall`
+
 ## Version 7.2.0
 - Added ISingleton and IScoped handler interface to change the default Transient ServiceLifetime
 
@@ -39,7 +42,7 @@ Nuget: **Pipaslot.Mediator**, **Pipaslot.Mediator.Http**
 - New V3 Serializer supporting interface serialization
 - new methods `AddCredibleResultAssemblyOf<T>()` and `AddCredibleResultAssembly()` for registering types from the assembly as credible: `services.AddMediatorClient(o => o.AddCredibleResultAssemblyOf<MyCustomDTO>())`
 - Added `IMediatorConfiguration.AddHandlers` `IMediatorConfiguration.AddActions` for direct action and handler registration by specifying exact types instead of scanning the whole assembly
-- object `MediatorContext` has new `Status` property used for error detection during pipeline processing. Error messages are marked as obsolete and will be replaced by Notifications in the next major release.
+- object `MediatorContext` has a new `Status` property used for error detection during pipeline processing. Error messages are marked as obsolete and will be replaced by Notifications in the next major release.
 - Error messages are not sent directly, but they are wrapped as Notification objects in results collection with specified Type (severity)
 
 
