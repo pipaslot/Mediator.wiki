@@ -1,3 +1,6 @@
+## Version 7.5.0
+- Performance optimizations with ConfigureAwait(false)
+
 ## Version 7.4.0
 - Middleware registration was extended with the method `UseWhenActions` executing the middleware if any MarkerType was implemented
 
