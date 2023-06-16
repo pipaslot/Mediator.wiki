@@ -38,5 +38,6 @@ This library was since version 4 split into two NuGet packages.
 - **Message handler** - Implementation of`IMessageHandler<in TRequest>` or `IMediatorHandler<TRequest>` executing message without result provided by method `Handle`
 - **Request handler** - Implementation of`IRequestHandler<in TRequest, TResponse>` or `IMediatorHandler<TRequest, TResponse>` executing request and providing result by method `Handle`
 - **Pipeline** - Middleware collection applied by custom conditions.
-- **Middleware** - Class wrapping handler executions similarly to ASP.NET Core middleware wrapping request execution. Provide the ability to define multiple pre-processing and post-processing logic. Middlewares are not Action specific.
+- **Middleware** - Class wrapping handler executions similar to ASP.NET Core middleware wrapping request execution. Provide the ability to define multiple pre-processing and post-processing logic. Middlewares are not Action specific.
 - **Context** - Data structure handed over across middlewares aggregating results in Result collection and all errors occurred or handled in the pipeline.
+- **Feature** - Strongly typed structure that may be added to the Context. Used for communication between different middlewares.
