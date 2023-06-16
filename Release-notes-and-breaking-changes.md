@@ -1,5 +1,7 @@
-## Version 7.5.0
+## Version 7.5.0 (In progress)
 - Performance optimizations with ConfigureAwait(false)
+- Added `MediatorContext.Features` for sharing data between middleware
+- Added overloads for `IMediatorRegistrator.Use` methods to pass custom parameters handled by the middleware
 
 ## Version 7.4.0
 - Middleware registration was extended with the method `UseWhenActions` executing the middleware if any MarkerType was implemented
