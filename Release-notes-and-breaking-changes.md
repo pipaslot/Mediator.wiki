@@ -1,7 +1,8 @@
 ## Version 7.5.0 (In progress)
 - Performance optimizations with ConfigureAwait(false)
 - Added `MediatorContext.Features` for sharing data between middleware
-- Added overloads for `IMediatorRegistrator.Use` methods to pass custom parameters handled by the middleware
+- Added `IMediatorRegistrator.UseWithParameters` and new overloads for `IMediatorRegistrator.Use` methods to pass custom parameters handled by the middleware
+- Methods `IMediator.Dispatch`, `IMediator.DispatchUnhandled`, `IMediator.Execute`, and `IMediator.ExecuteUnhandled` has new parameter accepting IFeatureCollection as an alternative to passing parameters to the middleware when can not extend action object by custom interfaces
 
 ## Version 7.4.0
 - Middleware registration was extended with the method `UseWhenActions` executing the middleware if any MarkerType was implemented
