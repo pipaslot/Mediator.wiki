@@ -1,7 +1,7 @@
 ## Version 7.5.0 (In progress)
 - Performance optimizations with ConfigureAwait(false)
 - Added `MediatorContext.Features` for sharing data between middleware
-- Added `IMediatorRegistrator.UseWithParameters` and new overloads for `IMediatorRegistrator.Use` methods to pass custom parameters handled by the middleware
+- Added `IMediatorRegistrator.UseWithParameters` and new overloads for `IMediatorRegistrator.Use` methods to pass custom parameters handled by the middleware. The parameters are available as `MiddlewareParametersFeature`
 - Added notification propagation in case of nested mediator calls. Class `Notification` has new property `StopPropagation` preventing the default propagation.
 
 ## Version 7.4.0
