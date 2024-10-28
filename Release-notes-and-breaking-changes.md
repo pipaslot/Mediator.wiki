@@ -1,3 +1,19 @@
+## Version 8.0.0 - In preparation (beta)
+- An extra layer was added when converting auth Rules to user-friendly text.
+Rules and their combinations in RuleSets are converted to Nodes with evaluated access grants (RuleOutcome).
+Nodes are then pruned to eliminate nodes without any effect on the final grant (RuleOutcome), and then they are formatted.
+
+### Breaking changes
+IRule, IRuleFormatter, EvaluatedRule, and IEvaluatedRule - were removed
+DefaultRuleFormatter - was replaced by DefaultNodeFormatter and is used as template
+
+
+## Version 7.6.3
+- AuthorizeRequest: fixed serialization
+
+## Version 7.6.2 
+- ExceptionLoggingMiddleware: Prevent dumping action body when logging errors
+
 ## Version 7.6.0
 - Added .NET 8 support
 
