@@ -5,8 +5,9 @@ Nodes are then pruned to eliminate nodes without any effect on the final grant (
 - Added support for nullable Action result types
 
 ### Breaking changes
-IRule, IRuleFormatter, EvaluatedRule, and IEvaluatedRule - were removed
-DefaultRuleFormatter - was replaced by DefaultNodeFormatter and is used as template
+- Support for .netstandard2.0 was dropped
+- IRule, IRuleFormatter, EvaluatedRule, and IEvaluatedRule - were removed
+- DefaultRuleFormatter - was replaced by DefaultNodeFormatter and is used as template
 
 
 ## Version 7.6.3
