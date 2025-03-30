@@ -8,6 +8,7 @@ Nodes are then pruned to eliminate nodes without any effect on the final grant (
 - Support for .netstandard2.0 was dropped
 - IRule, IRuleFormatter, EvaluatedRule, and IEvaluatedRule - were removed
 - DefaultRuleFormatter - was replaced by DefaultNodeFormatter and is used as template
+- Serializer V2 was removed (including serializer type selection)
 
 
 ## Version 7.6.3
