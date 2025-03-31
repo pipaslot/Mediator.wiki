@@ -3,6 +3,7 @@
 Rules and their combinations in RuleSets are converted to Nodes with evaluated access grants (RuleOutcome).
 Nodes are then pruned to eliminate nodes without any effect on the final grant (RuleOutcome), and then they are formatted.
 - Added support for nullable Action result types
+- Added support for streams and streaming from Client to server
 
 ### Breaking changes
 - Support for .netstandard2.0 was dropped
