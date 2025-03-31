@@ -1,9 +1,9 @@
-## Version 8.0.0 - In preparation (beta)
+## Version 8.0.0
 - An extra layer was added when converting auth Rules to user-friendly text.
 Rules and their combinations in RuleSets are converted to Nodes with evaluated access grants (RuleOutcome).
 Nodes are then pruned to eliminate nodes without any effect on the final grant (RuleOutcome), and then they are formatted.
 - Added support for nullable Action result types
-- Added support for streams and streaming from Client to server
+- Added support for streams and streaming from Client to server (streams are extracted during serialization and body is changed to MultipartFormData instead of JSON)
 
 ### Breaking changes
 - Support for .netstandard2.0 was dropped
