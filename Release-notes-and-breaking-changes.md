@@ -1,3 +1,6 @@
+## Version 8.0.1
+ - Improved detection of HTTP request for UseDirectHttpCallProtectionMiddleware
+
 ## Version 8.0.0
 - An extra layer was added when converting auth Rules to user-friendly text.
 Rules and their combinations in RuleSets are converted to Nodes with evaluated access grants (RuleOutcome).
@@ -12,6 +15,8 @@ Nodes are then pruned to eliminate nodes without any effect on the final grant (
 - Serializer V2 was removed (including serializer type selection)
 - Default Error HTTP status code was set to 500 (previously was used 200)
 
+## Version 7.6.4
+ - Improved detection of HTTP request for UseDirectHttpCallProtectionMiddleware
 
 ## Version 7.6.3
 - AuthorizeRequest: fixed serialization
