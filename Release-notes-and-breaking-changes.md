@@ -1,4 +1,4 @@
-## Version 8.0.1
+## Version 8.1.0
 - Performance and memory consumption improvements
 
 ## Version 8.0.1
