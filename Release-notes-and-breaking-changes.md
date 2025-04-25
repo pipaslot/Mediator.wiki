@@ -1,4 +1,7 @@
 ## Version 8.0.1
+- Performance and memory consumption improvements
+
+## Version 8.0.1
  - Improved detection of HTTP request for UseDirectHttpCallProtectionMiddleware
 
 ## Version 8.0.0
