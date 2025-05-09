@@ -1,3 +1,9 @@
+## Version 9.0.0 - In preparation
+- Performance and memory consumption improvements (hot paths and for serializer)
+
+### Breaking changes
+- TODO
+
 ## Version 8.1.0
 - Performance and memory consumption improvements
 
