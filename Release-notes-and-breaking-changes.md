@@ -1,4 +1,4 @@
-## Version 8.2.0 - In preparation
+## Version 8.2.0
 - Performance and memory consumption improvements (hot paths and for serializer)
 - IMediatorContextAccessor was made as optional service as performance optimization for cases where it is not needed
 - Serializer: Added support for DateOnly and TimeOnly types
