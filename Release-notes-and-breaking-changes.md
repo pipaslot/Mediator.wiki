@@ -1,3 +1,7 @@
+## Version 8.2.1 Server-side pre-rendering optimizations
+- Added IMediatorUrlFormatter for Server side
+- Added INotificationReceiver for Server side
+
 ## Version 8.2.0
 - Performance and memory consumption improvements (hot paths and for serializer)
 - IMediatorContextAccessor was made as optional service as performance optimization for cases where it is not needed
