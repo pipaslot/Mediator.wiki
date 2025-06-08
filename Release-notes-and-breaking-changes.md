@@ -1,3 +1,6 @@
+## Version 8.2.2
+- MediatorMiddleware: Prevent serializing result when response already started (custom result writes)
+
 ## Version 8.2.1 Server-side pre-rendering optimizations
 - Added IMediatorUrlFormatter for Server side
 - Added INotificationReceiver for Server side
@@ -26,6 +29,9 @@ Nodes are then pruned to eliminate nodes without any effect on the final grant (
 - DefaultRuleFormatter - was replaced by DefaultNodeFormatter and is used as template
 - Serializer V2 was removed (including serializer type selection)
 - Default Error HTTP status code was set to 500 (previously was used 200)
+
+## Version 7.6.5 - Mediator.Http
+- MediatorMiddleware: Prevent serializing result when response already started (custom result writes)
 
 ## Version 7.6.4
  - Improved detection of HTTP request for UseDirectHttpCallProtectionMiddleware
