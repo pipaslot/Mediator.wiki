@@ -43,6 +43,23 @@ Handlers run asynchronously, allowing callers to await either the operation’s 
 * **Return rich response metadata**<br>
 Include a result envelope that carries additional middleware-generated data (e.g., validation summaries, user notifications, domain events) — enabling the client to react to side effects beyond the main result.
 
+### Authorization and Access Control
+
+* **Centralized enforcement of authorization rules**<br>
+Mediator provides a single entry point for executing business actions, which makes it ideal for consistent and centralized access control.
+Instead of scattering [Authorize] attributes or role checks across multiple controllers or services, authorization logic can be enforced at one level — within middleware (pipeline behavior) or directly at the action/handler level.
+
+* **Flexible authorization strategies**<br>
+Authorization can be applied:
+
+* > **Globally** – through a middleware that validates every request before reaching its handler (e.g., verifying user identity, roles, claims, or permissions).
+* > **Per-action** – by annotating actions or handlers with metadata (e.g., [RolePolicy("Admin")]) and letting the middleware interpret these rules dynamically.
+* > **Context-aware** – handlers can still perform fine-grained checks based on domain-specific rules or resource ownership.
+
+* **Unified security model for client and server**<br>
+When using Mediator as a communication layer (e.g., in Blazor WebAssembly), the same action that triggers a handler on the server can also carry authorization context (JWT, identity claims).
+This maintains a consistent access control model across tiers without duplicating policy definitions.
+
 
 ## Library structure
 This library was since version 4 split into two NuGet packages.
