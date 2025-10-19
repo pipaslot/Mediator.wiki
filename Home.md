@@ -1,18 +1,48 @@
 See release changes [here](https://github.com/pipaslot/Mediator/wiki/Release-notes-and-breaking-changes).
 
 ## Motivation
-This library was built to achieve the following goals:
-- Decouple service references for data and processing logic (define actions and handlers).
-- Monitor activities executed through the mediator (via middlewares)
-- Provide pre-processing and post-processing rules (via middlewares)
-- Use CQRS principles: Segregate responsibilities for Requests/Queries and Messages/Commands with own monitoring, post-processing, and pre-processing rules
-- Build simple communication protocol for Blazor WASM application without duty to write and maintain API
-- Strongly typed and object-oriented communication across HTTP
-- Share data contracts between client and server to avoid duplicate definitions and maintenance API of contracts
-- Provide interface with unified behavior on the client and as well on the server-side
-- Ability to call another action from handlers or middlewares and their chaining. (We recommend using it wisely)
-- Executing operations as async but with the ability to await for at least status type or for the result
-- Provide result collection in mediator response to provide additional data from middleware execution (Usefull for user notifications or validation errors processed by the client as side effects)
+The Mediator concept is an alternative to SOA (Service-Oriented Architecture), but this library goes one step further by providing abstraction via HTTP for applications using backend for a frontend pattern. It is best suited for .NET Blazor WASM applications.
+
+### Core Architectural Motivations
+* **Decouple service dependencies and orchestration logic**<br>
+Replace direct service-to-service calls with actions (requests) and handlers, ensuring each use case is isolated and independently testable.
+
+* **Centralize activity monitoring and control flow**<br>
+Use middleware (pipeline behaviours) to uniformly monitor, log, and instrument all operations executed through the mediator.
+
+* **Enable consistent pre- and post-processing**<br>
+Apply global behaviours (e.g., validation, authorization, transaction scope, caching, error handling) before and after each handler — without duplicating logic in services.
+
+* **Adopt CQRS principles**<br>
+Separate Commands/Messages (state-changing actions) from Queries/Requests (read-only operations).
+Each type can have its own middleware stack for dedicated pre/post behaviors and telemetry.
+
+### Integration & Communication Motivations
+
+* **Unify client–server communication (e.g., for Blazor WASM)**<br>
+Use mediator actions as a lightweight, strongly typed communication protocol between client and server, avoiding the need to manually define and maintain REST or gRPC APIs.
+
+* **Provide strongly typed, object-oriented interaction across HTTP**<br>
+Serialize mediator actions and responses over HTTP, maintaining compile-time type safety, predictable contracts, and IDE-assisted navigation.
+
+* **Share data contracts between client and server**<br>
+Use common DTOs and message contracts to eliminate redundant definitions and reduce maintenance overhead in API schema evolution.
+
+* **Expose a unified interface on both client and server**<br>
+Keep consistent programming model (e.g., IMediator.Execute() or IMediator.Dispatch()) so client-side calls mirror server-side handler execution behaviour.
+
+### Advanced Behavioral Motivations
+
+* **Enable handler chaining and internal action calls**<br>
+Allow one handler or middleware to invoke other mediator actions for complex orchestration.<br>
+(Recommended for controlled scenarios — excessive chaining can reduce clarity and traceability.)
+
+* **Support asynchronous execution with flexible awaiting**<br>
+Handlers run asynchronously, allowing callers to await either the operation’s result or just a completion status, depending on use-case semantics.
+
+* **Return rich response metadata**<br>
+Include a result envelope that carries additional middleware-generated data (e.g., validation summaries, user notifications, domain events) — enabling the client to react to side effects beyond the main result.
+
 
 ## Library structure
 This library was since version 4 split into two NuGet packages.
