@@ -1,3 +1,8 @@
+## Version 8.3.0
+* Upgrade to .NET 10
+* MediatorContext uses Sequential GUID Version 7
+* Fix: Register service `IMediatorFacade` only when ContextAccessor is available(not disabled) in the mediator setup
+
 ## Version 8.2.2
 - MediatorMiddleware: Prevent serializing result when response already started (custom result writes)
 
