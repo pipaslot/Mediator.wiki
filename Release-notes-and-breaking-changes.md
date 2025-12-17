@@ -1,3 +1,9 @@
+## Version 8.3.1
+* Removed the unnecessary System.Text.Json dependency to simplify the codebase.
+* Added support for serialization of Rule and RuleSet objects.
+* Made the default Rule object read-only.
+* Added an implicit conversion from Rule to RuleSet
+
 ## Version 8.3.0
 * Upgrade to .NET 10
 * MediatorContext uses Sequential GUID Version 7
