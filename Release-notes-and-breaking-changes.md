@@ -3,6 +3,7 @@
 * Added support for serialization of Rule and RuleSet objects.
 * Made the default Rule object read-only.
 * Added an implicit conversion from Rule to RuleSet
+* ReduceDuplicateProcessingMiddleware was marked as obsolete
 
 ## Version 8.3.0
 * Upgrade to .NET 10
